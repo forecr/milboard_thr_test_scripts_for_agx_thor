@@ -116,15 +116,16 @@ function test_menu {
 		echo "21) Digital I/O CH6 Test"
 		echo "22) Digital I/O CH7 Test"
 		echo "23) Fan Test"
+		echo "24) 6-AXIS IMU & Temperature Sensor Test"
 		if ! $T4000_DETECTED; then
-			echo "24) CAN Bus CH0 (Transmit) Test"
-			echo "25) CAN Bus CH0 (Receive) Test"
-			echo "26) CAN Bus CH1 (Transmit) Test"
-			echo "27) CAN Bus CH1 (Receive) Test"
-			echo "28) CAN Bus CH2 (Transmit) Test"
-			echo "29) CAN Bus CH2 (Receive) Test"
-			echo "30) CAN Bus CH3 (Transmit) Test"
-			echo "31) CAN Bus CH3 (Receive) Test"
+			echo "25) CAN Bus CH0 (Transmit) Test"
+			echo "26) CAN Bus CH0 (Receive) Test"
+			echo "27) CAN Bus CH1 (Transmit) Test"
+			echo "28) CAN Bus CH1 (Receive) Test"
+			echo "29) CAN Bus CH2 (Transmit) Test"
+			echo "30) CAN Bus CH2 (Receive) Test"
+			echo "31) CAN Bus CH3 (Transmit) Test"
+			echo "32) CAN Bus CH3 (Receive) Test"
 		fi
 		read -p "Type the test number (or quit) [1/.../q]: " choice
 		echo ""
@@ -244,34 +245,38 @@ function test_menu {
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_fan.sh
 				;;
 			24 )
+				echo "6-AXIS IMU & Temperature Sensor Test"
+				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_wsen_isds_imu.sh -i 0.1
+				;;
+			25 )
 				echo "CAN Bus CH0 (Transmit) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can0_transmit_thor.sh
 				;;
-			25 )
+			26 )
 				echo "CAN Bus CH0 (Receive) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can0_receive_thor.sh
 				;;
-			26 )
+			27 )
 				echo "CAN Bus CH1 (Transmit) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can1_transmit_thor.sh
 				;;
-			27 )
+			28 )
 				echo "CAN Bus CH1 (Receive) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can1_receive_thor.sh
 				;;
-			28 )
+			29 )
 				echo "CAN Bus CH2 (Transmit) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can2_transmit_thor.sh
 				;;
-			29 )
+			30 )
 				echo "CAN Bus CH2 (Receive) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can2_receive_thor.sh
 				;;
-			30 )
+			31 )
 				echo "CAN Bus CH3 (Transmit) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can3_transmit_thor.sh
 				;;
-			31 )
+			32 )
 				echo "CAN Bus CH3 (Receive) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can3_receive_thor.sh
 				;;

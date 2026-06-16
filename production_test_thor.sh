@@ -103,29 +103,27 @@ function test_menu {
 		echo "8) RS-422 CH0 Test"
 		echo "9) RS-232 CH1 Test"
 		echo "10) RS-422 CH1 Test"
-		echo "11) RS-232 CH2 Test"
-		echo "12) RS-422 CH2 Test"
-		echo "13) RS-232 CH3 Test"
-		echo "14) RS-422 CH3 Test"
-		echo "15) Digital I/O CH0 Test"
-		echo "16) Digital I/O CH1 Test"
-		echo "17) Digital I/O CH2 Test"
-		echo "18) Digital I/O CH3 Test"
-		echo "19) Digital I/O CH4 Test"
-		echo "20) Digital I/O CH5 Test"
-		echo "21) Digital I/O CH6 Test"
-		echo "22) Digital I/O CH7 Test"
-		echo "23) Fan Test"
-		echo "24) 6-AXIS IMU & Temperature Sensor Test"
+		echo "11) RS-232 CH3 Test"
+		echo "12) RS-422 CH3 Test"
+		echo "13) Digital I/O CH0 Test"
+		echo "14) Digital I/O CH1 Test"
+		echo "15) Digital I/O CH2 Test"
+		echo "16) Digital I/O CH3 Test"
+		echo "17) Digital I/O CH4 Test"
+		echo "18) Digital I/O CH5 Test"
+		echo "19) Digital I/O CH6 Test"
+		echo "20) Digital I/O CH7 Test"
+		echo "21) Fan Test"
+		echo "22) 6-AXIS IMU & Temperature Sensor Test"
 		if ! $T4000_DETECTED; then
-			echo "25) CAN Bus CH0 (Transmit) Test"
-			echo "26) CAN Bus CH0 (Receive) Test"
-			echo "27) CAN Bus CH1 (Transmit) Test"
-			echo "28) CAN Bus CH1 (Receive) Test"
-			echo "29) CAN Bus CH2 (Transmit) Test"
-			echo "30) CAN Bus CH2 (Receive) Test"
-			echo "31) CAN Bus CH3 (Transmit) Test"
-			echo "32) CAN Bus CH3 (Receive) Test"
+			echo "23) CAN Bus CH0 (Transmit) Test"
+			echo "24) CAN Bus CH0 (Receive) Test"
+			echo "25) CAN Bus CH1 (Transmit) Test"
+			echo "26) CAN Bus CH1 (Receive) Test"
+			echo "27) CAN Bus CH2 (Transmit) Test"
+			echo "28) CAN Bus CH2 (Receive) Test"
+			echo "29) CAN Bus CH3 (Transmit) Test"
+			echo "30) CAN Bus CH3 (Receive) Test"
 		fi
 		read -p "Type the test number (or quit) [1/.../q]: " choice
 		echo ""
@@ -189,94 +187,84 @@ function test_menu {
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_rs422_thor.sh 1
 				;;
 			11 )
-				echo "RS-232 CH2 Test"
-				check_nvgetty_service
-				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_rs232_thor.sh 2
-				;;
-			12 )
-				echo "RS-422 CH2 Test"
-				check_nvgetty_service
-				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_rs422_thor.sh 2
-				;;
-			13 )
 				echo "RS-232 CH3 Test"
 				check_nvgetty_service
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_rs232_thor.sh 3
 				;;
-			14 )
+			12 )
 				echo "RS-422 CH3 Test"
 				check_nvgetty_service
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_rs422_thor.sh 3
 				;;
-			15 )
+			13 )
 				echo "Digital I/O CH0 Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_digital_io_thor.sh 0
 				;;
-			16 )
+			14 )
 				echo "Digital I/O CH1 Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_digital_io_thor.sh 1
 				;;
-			17 )
+			15 )
 				echo "Digital I/O CH2 Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_digital_io_thor.sh 2
 				;;
-			18 )
+			16 )
 				echo "Digital I/O CH3 Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_digital_io_thor.sh 3
 				;;
-			19 )
+			17 )
 				echo "Digital I/O CH4 Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_digital_io_thor.sh 4
 				;;
-			20 )
+			18 )
 				echo "Digital I/O CH5 Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_digital_io_thor.sh 5
 				;;
-			21 )
+			19 )
 				echo "Digital I/O CH6 Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_digital_io_thor.sh 6
 				;;
-			22 )
+			20 )
 				echo "Digital I/O CH7 Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_digital_io_thor.sh 7
 				;;
-			23 )
+			21 )
 				echo "Fan Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_fan.sh
 				;;
-			24 )
+			22 )
 				echo "6-AXIS IMU & Temperature Sensor Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_wsen_isds_imu.sh -i 0.1
 				;;
-			25 )
+			23 )
 				echo "CAN Bus CH0 (Transmit) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can0_transmit_thor.sh
 				;;
-			26 )
+			24 )
 				echo "CAN Bus CH0 (Receive) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can0_receive_thor.sh
 				;;
-			27 )
+			25 )
 				echo "CAN Bus CH1 (Transmit) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can1_transmit_thor.sh
 				;;
-			28 )
+			26 )
 				echo "CAN Bus CH1 (Receive) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can1_receive_thor.sh
 				;;
-			29 )
+			27 )
 				echo "CAN Bus CH2 (Transmit) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can2_transmit_thor.sh
 				;;
-			30 )
+			28 )
 				echo "CAN Bus CH2 (Receive) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can2_receive_thor.sh
 				;;
-			31 )
+			29 )
 				echo "CAN Bus CH3 (Transmit) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can3_transmit_thor.sh
 				;;
-			32 )
+			30 )
 				echo "CAN Bus CH3 (Receive) Test"
 				sudo gnome-terminal -- $SCRIPTS_FOLDER/test_can3_receive_thor.sh
 				;;
